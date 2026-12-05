@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Entra al grupo de Telegram</title>
+<meta name="description" content="Únete a nuestro grupo de Telegram en segundos.">
+<meta name="theme-color" content="#17212b">
+<meta property="og:title" content="Entra al grupo de Telegram">
+<meta property="og:description" content="Únete a nuestro grupo de Telegram en segundos.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0e1621;--bar:#17212b;--in:#182533;--out:#2b5278;--acc:#5eb5f7;--tg:#2AABEE;--txt:#e9eef3;--mut:#8b9aa8;--green:#4fae4e}
+html,body{background:var(--bg)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--txt);min-height:100vh;min-height:100dvh;font-size:16px;
+background-color:var(--bg);
+background-image:radial-gradient(circle at 20% 10%,rgba(94,181,247,.10) 0,transparent 40%),radial-gradient(circle at 85% 70%,rgba(42,171,238,.10) 0,transparent 45%);
+background-attachment:fixed}
+.app{max-width:440px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+/* barra superior tipo chat */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--bar);border-bottom:1px solid #0b1219}
+.ava{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#6ec6ff,#2AABEE 60%,#1d84c4);display:flex;align-items:center;justify-content:center;flex:0 0 44px}
+.ava svg{width:24px;height:24px;margin-left:-2px}
+.top b{display:block;font-size:16.5px}
+.top small{color:var(--acc);font-size:13px}
+.online{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:5px;vertical-align:middle;animation:on 1.6s infinite}
+@keyframes on{50%{opacity:.35}}
+/* chat */
+.chat{flex:1;padding:16px 12px 8px;display:flex;flex-direction:column;gap:10px}
+.day{align-self:center;background:rgba(0,0,0,.35);color:#cfd8e0;font-size:12.5px;padding:4px 11px;border-radius:12px;margin-bottom:4px}
+.msg{max-width:88%;background:var(--in);border-radius:16px 16px 16px 5px;padding:10px 13px 8px;line-height:1.42;font-size:15.5px;position:relative;opacity:0;transform:translateY(10px);animation:in .45s ease forwards}
+.msg.me{align-self:flex-end;background:var(--out);border-radius:16px 16px 5px 16px}
+.msg:nth-of-type(2){animation-delay:.15s}.msg:nth-of-type(3){animation-delay:.55s}.msg:nth-of-type(4){animation-delay:.95s}.msg:nth-of-type(5){animation-delay:1.35s}.msg:nth-of-type(6){animation-delay:1.75s}
+@keyframes in{to{opacity:1;transform:none}}
+.who{color:var(--acc);font-weight:700;font-size:14px;margin-bottom:2px}
+.time{display:block;text-align:right;font-size:11.5px;color:var(--mut);margin-top:3px}
+.me .time{color:#9fc4e6}
+.tick{color:#7fd0ff}
+.n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--tg);color:#fff;font-weight:800;font-size:13.5px;margin-right:6px;vertical-align:-1px}
+.k{background:rgba(255,255,255,.1);border-radius:7px;padding:1px 7px;font-weight:700;white-space:nowrap}
+/* mini demo de los 3 puntos */
+.demo{margin-top:9px;background:#0b121a;border-radius:12px;overflow:hidden;font-size:13px}
+.demo .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;color:#b9c4ce}
+.demo .dots{background:#fff;color:#111;border-radius:7px;padding:0 9px;font-weight:900;font-size:17px;line-height:22px;animation:ring 1.3s infinite}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(94,181,247,.9)}60%{box-shadow:0 0 0 7px rgba(94,181,247,0)}}
+.demo .opt{padding:8px 11px;border-top:1px solid #1c2733;color:#7d8b98}
+.demo .opt.sel{color:#fff;background:#2b5278;font-weight:700}
+.stores{display:flex;gap:8px;margin-top:9px}
+.store{flex:1;display:block;text-align:center;text-decoration:none;color:#fff;background:#0b121a;border:1px solid #2a3a4a;border-radius:11px;padding:9px 4px;font-weight:700;font-size:14px}
+.store small{display:block;font-weight:400;color:var(--mut);font-size:11px}
+/* zona inferior fija */
+.dock{position:sticky;bottom:0;z-index:5;background:linear-gradient(180deg,rgba(14,22,33,0) 0,var(--bg) 22%);padding:18px 12px calc(14px + env(safe-area-inset-bottom))}
+.join{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;text-decoration:none;color:#fff;font-weight:800;font-size:18px;letter-spacing:.3px;border-radius:16px;background:linear-gradient(90deg,#2AABEE,#229ED9,#2AABEE);background-size:200% 100%;animation:shine 3s linear infinite,glow 1.9s infinite;border:0}
+.join svg{width:24px;height:24px}
+.join:active{transform:scale(.98)}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(42,171,238,.55)}70%{box-shadow:0 0 0 14px rgba(42,171,238,0)}100%{box-shadow:0 0 0 0 rgba(42,171,238,0)}}
+.row{display:flex;gap:8px;margin-top:9px}
+.ghost{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--acc);background:var(--bar);border:1px solid #243444;border-radius:13px;font-size:14.5px;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit}
+.toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%) translateY(20px);background:#fff;color:#111;font-weight:700;font-size:14px;padding:10px 16px;border-radius:22px;opacity:0;pointer-events:none;transition:.25s;z-index:9;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+/* aviso tiktok */
+.warn{display:none;margin:12px 12px 0;background:#3a2a00;border:1px solid #ffb300;color:#ffe08a;border-radius:14px;padding:11px 13px;font-size:14.5px;line-height:1.4;font-weight:600}
+.warn.show{display:block}
+@media (max-width:360px){body{font-size:15px}.msg{font-size:14.5px}.join{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="ava"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21.94 4.3 18.7 19.6c-.24 1.08-.88 1.35-1.79.84l-4.94-3.64-2.38 2.29c-.26.26-.48.48-.99.48l.35-5.03 9.16-8.27c.4-.35-.09-.55-.62-.2L6.17 13.2l-4.88-1.53c-1.06-.33-1.08-1.06.22-1.57L20.6 2.74c.88-.33 1.65.2 1.34 1.56Z"/></svg></div>
+    <div><b>Grupo de Telegram</b><small><span class="online"></span>en línea · te estamos esperando</small></div>
+  </header>
+
+  <div id="warn" class="warn">⚠️ Estás viendo esto dentro de TikTok. Sigue el <b>paso 1</b> para abrirlo en tu navegador, si no el enlace no funcionará.</div>
+
+  <main class="chat">
+    <div class="day">Hoy</div>
+
+    <div class="msg">
+      <div class="who">Admin</div>
+      ¡Hola! 👋 Para entrar a nuestro grupo de Telegram sigue estos pasos, es rapidito.
+      <span class="time">ahora</span>
+    </div>
+
+    <div class="msg">
+      <span class="n">1</span>Toca los <span class="k">⋯</span> 3 puntitos de <b>arriba a la derecha</b>.
+      <div class="demo">
+        <div class="bar"><span>✕ &nbsp;TikTok</span><span class="dots">⋯</span></div>
+      </div>
+      <span class="time">ahora</span>
+    </div>
+
+    <div class="msg">
+      <span class="n">2</span>Elige <b>«Abrir en el navegador»</b> (Chrome o Safari).
+      <div class="demo">
+        <div class="opt">Copiar enlace</div>
+        <div class="opt sel">🌐 Abrir en el navegador</div>
+        <div class="opt">Reportar</div>
+      </div>
+      <span class="time">ahora</span>
+    </div>
+
+    <div class="msg">
+      <span class="n">3</span>Toca el botón azul <span class="k">UNIRME AL GRUPO</span> de abajo 👇 y en Telegram presiona <b>«Unirse»</b>. ¡Listo! ✅
+      <span class="time">ahora</span>
+    </div>
+
+    <div class="msg me">
+      ¿Y si no tengo Telegram? 🤔
+      <span class="time">ahora <span class="tick">✓✓</span></span>
+    </div>
+
+    <div class="msg">
+      Fácil 😉 Descárgalo gratis, regístrate con tu número (te llega un código por SMS) y vuelve aquí a tocar el botón azul.
+      <div class="stores">
+        <a class="store" href="https://play.google.com/store/apps/details?id=org.telegram.messenger">▶ Play Store<small>Android</small></a>
+        <a class="store" href="https://apps.apple.com/app/telegram-messenger/id686449807"> App Store<small>iPhone</small></a>
+      </div>
+      <span class="time">ahora</span>
+    </div>
+  </main>
+
+  <div class="dock">
+    <a class="join" id="join" href="https://t.me/+w_d8IGcDEv8wZjkx">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M21.94 4.3 18.7 19.6c-.24 1.08-.88 1.35-1.79.84l-4.94-3.64-2.38 2.29c-.26.26-.48.48-.99.48l.35-5.03 9.16-8.27c.4-.35-.09-.55-.62-.2L6.17 13.2l-4.88-1.53c-1.06-.33-1.08-1.06.22-1.57L20.6 2.74c.88-.33 1.65.2 1.34 1.56Z"/></svg>
+      UNIRME AL GRUPO
+    </a>
+    <div class="row">
+      <button class="ghost" id="copy" type="button">📋 Copiar enlace</button>
+      <a class="ghost" href="tg://join?invite=w_d8IGcDEv8wZjkx">📱 Abrir en la app</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ Enlace copiado, pégalo en Chrome o Safari</div>
+
+<script>
+(function(){
+  var ua=navigator.userAgent||"";
+  if(/musical_ly|BytedanceWebview|TikTok|Bytedance|trill/i.test(ua)){
+    document.getElementById("warn").className="warn show";
+  }
+  var url="https://t.me/+w_d8IGcDEv8wZjkx";
+  var toast=document.getElementById("toast");
+  function show(){toast.className="toast show";setTimeout(function(){toast.className="toast";},2600);}
+  function fallback(){
+    var t=document.createElement("textarea");t.value=url;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";
+    document.body.appendChild(t);t.select();
+    try{document.execCommand("copy");show();}catch(e){prompt("Copia este enlace:",url);}
+    document.body.removeChild(t);
+  }
+  document.getElementById("copy").onclick=function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(show,fallback);}else{fallback();}
+  };
+})();
+</script>
+</body>
+</html>
